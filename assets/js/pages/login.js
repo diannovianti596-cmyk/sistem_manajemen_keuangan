@@ -27,6 +27,14 @@ loginForm.addEventListener('submit', async (e) => {
   if (error) {
     setLoading(button, false);
     showFormAlert(authErrorMessage(error));
+    // Bisa jadi email belum terdaftar: tawarkan daftar, email ikut terisi di halaman Daftar
+    if (error.code === 'invalid_credentials') {
+      const link = document.createElement('a');
+      link.href = `register.html?email=${encodeURIComponent(email.value.trim())}`;
+      link.textContent = 'Daftar sekarang';
+      const box = document.getElementById('form-alert');
+      box.append(' Belum punya akun dengan email ini? ', link, '.');
+    }
     return;
   }
   window.location.replace('dashboard.html');

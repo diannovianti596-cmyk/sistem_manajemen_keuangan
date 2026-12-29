@@ -8,6 +8,10 @@ const registerForm = document.getElementById('register-form');
 
 showExistingSession(); // sudah login? tawarkan ke dashboard atau ganti akun (utils.js)
 
+// Datang dari halaman Masuk (register.html?email=...) -> email langsung terisi
+const emailFromLogin = new URLSearchParams(window.location.search).get('email');
+if (emailFromLogin) registerForm.elements.email.value = emailFromLogin;
+
 registerForm.addEventListener('submit', async (e) => {
   e.preventDefault();
   const { name, email, password, confirm } = registerForm.elements;
