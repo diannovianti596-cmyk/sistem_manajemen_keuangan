@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id" class="auth-pending">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profil – FinTrack</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/img/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+  <link rel="stylesheet" href="../assets/css/layout.css" />
+  <link rel="stylesheet" href="../assets/css/pages.css" />
+</head>
+<body data-page="profile" data-title="Profil">
+  <div class="app">
+    <div class="main">
+      <main class="content">
+        <div class="page-header">
+          <div>
+            <h2>Profil Pengguna</h2>
+            <p>Kelola informasi akun dan keamanan Anda.</p>
+          </div>
+        </div>
+
+        <section class="grid-profile">
+          <!-- Kartu ringkasan profil -->
+          <div class="card profile-card">
+            <span class="avatar avatar-lg" id="profile-avatar"></span>
+            <h3 id="profile-name" class="mt-4"></h3>
+            <span class="text-sm text-muted" id="profile-email"></span>
+            <span class="text-sm text-muted" id="profile-joined"></span>
+            <div class="profile-stats">
+              <div><strong id="stat-tx">0</strong><span class="text-sm text-muted">Transaksi</span></div>
+              <div><strong id="stat-cat">0</strong><span class="text-sm text-muted">Kategori</span></div>
+            </div>
+          </div>
+
+          <div class="stack">
+            <!-- Form informasi akun -->
+            <form class="card" id="profile-form" novalidate>
+              <div class="card-header"><h3 class="card-title">Informasi Akun</h3></div>
+              <div class="form-group">
+                <label class="form-label" for="p-name">Nama Lengkap</label>
+                <input class="form-control" id="p-name" name="name" type="text" maxlength="60" autocomplete="name" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="p-email">Email</label>
+                <input class="form-control" id="p-email" name="email" type="email" disabled />
+                <span class="form-hint">Email dipakai untuk login dan tidak bisa diubah di sini.</span>
+              </div>
+              <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+            </form>
+
+            <!-- Form ganti password -->
+            <form class="card" id="password-form" novalidate>
+              <div class="card-header"><h3 class="card-title">Ganti Password</h3></div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="p-new">Password Baru</label>
+                  <input class="form-control" id="p-new" name="password" type="password" autocomplete="new-password" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="p-confirm">Ulangi Password</label>
+                  <input class="form-control" id="p-confirm" name="confirm" type="password" autocomplete="new-password" />
+                </div>
+              </div>
+              <button type="submit" class="btn btn-secondary">Ganti Password</button>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../assets/js/config/supabase-config.js"></script>
+  <script src="../assets/js/config/supabase-client.js"></script>
+  <script src="../assets/js/data/dummy-data.js"></script>
+  <script src="../assets/js/core/utils.js"></script>
+  <script src="../assets/js/core/auth-guard.js"></script>
+  <script src="../assets/js/core/layout.js"></script>
+  <script src="../assets/js/pages/profile.js"></script>
+</body>
+</html>

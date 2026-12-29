@@ -1,0 +1,152 @@
+/* =========================================================
+   layout.css — Kerangka halaman aplikasi (setelah login)
+   Struktur HTML yang diharapkan:
+     <div class="app">
+       <aside class="sidebar">...</aside>
+       <div class="main">
+         <header class="topbar">...</header>
+         <main class="content">...</main>
+       </div>
+     </div>
+   Dipakai mulai Tahap 5. Butuh base.css.
+   ========================================================= */
+
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ---------- Sidebar (navy) ---------- */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: var(--sidebar-width);
+  background: var(--navy-800);
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+  padding: var(--sp-5) var(--sp-4);
+  z-index: 50;
+  transition: transform var(--transition);
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 0 var(--sp-2) var(--sp-5);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  color: var(--white);
+}
+.sidebar-brand img { width: 32px; height: 32px; }
+
+.nav {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  flex: 1;
+}
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: 0.625rem var(--sp-3);
+  border-radius: var(--radius-sm);
+  color: var(--gray-400);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  transition: background var(--transition), color var(--transition);
+}
+.nav-link:hover {
+  background: var(--navy-700);
+  color: var(--white);
+  text-decoration: none;
+}
+.nav-link.active {             /* halaman yang sedang dibuka */
+  background: var(--green-500);
+  color: var(--white);
+}
+.nav-link svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+.sidebar-footer {
+  border-top: 1px solid var(--navy-600);
+  padding-top: var(--sp-4);
+}
+
+/* ---------- Area utama ---------- */
+.main {
+  flex: 1;
+  margin-left: var(--sidebar-width);
+  min-width: 0;                /* cegah tabel lebar merusak layout */
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  height: var(--topbar-height);
+  background: var(--white);
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: 0 var(--sp-5);
+  z-index: 40;
+}
+.topbar-title {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  color: var(--navy-800);
+}
+.menu-toggle { display: none; } /* tombol hamburger, muncul di mobile */
+
+.content {
+  flex: 1;
+  padding: var(--sp-5);
+  max-width: 1280px;
+  width: 100%;
+}
+
+/* Grid kartu statistik: otomatis menyesuaikan lebar layar */
+.grid-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--sp-4);
+  margin-bottom: var(--sp-5);
+}
+/* Grid 2 kolom (mis. grafik + daftar) */
+.grid-2 {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); /* minmax(0,..) = isi tidak bisa melebarkan kolom */
+  gap: var(--sp-4);
+}
+
+/* Latar gelap saat sidebar terbuka di mobile */
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 22, 48, 0.5);
+  z-index: 45;
+}
+
+/* ---------- Responsif ---------- */
+@media (max-width: 1024px) {
+  .grid-2 { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  .sidebar { transform: translateX(-100%); }      /* sembunyi ke kiri */
+  .sidebar.open { transform: translateX(0); }     /* muncul saat dibuka */
+  .sidebar.open + .sidebar-overlay { display: block; }
+  .main { margin-left: 0; }
+  .menu-toggle { display: inline-flex; }
+  .topbar { padding: 0 var(--sp-4); }
+  .content { padding: var(--sp-4); }
+}

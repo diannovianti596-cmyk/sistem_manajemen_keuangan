@@ -1,0 +1,15 @@
+# File yang TIDAK di-upload ke GitHub
+
+# Rahasia (jangan pernah di-commit)
+.env
+.env.*
+
+# Pengaturan editor & sistem operasi
+.vscode/
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Folder dari tool (jika nanti dipakai)
+node_modules/
+.vercel/

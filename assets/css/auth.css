@@ -1,0 +1,164 @@
+/* =========================================================
+   auth.css — Halaman publik (sebelum login)
+   Dipakai oleh: index.html (landing), login.html, register.html.
+   Butuh base.css + components.css.
+   ========================================================= */
+
+/* ---------- Landing page (index.html) ---------- */
+.landing {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(160deg, var(--navy-900) 0%, var(--navy-800) 55%, var(--navy-700) 100%);
+  color: var(--white);
+}
+
+.landing-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--sp-5) var(--sp-6);
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  color: var(--white);
+}
+.brand img { width: 36px; height: 36px; }
+.brand:hover { text-decoration: none; }
+
+.hero {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--sp-8) var(--sp-5);
+  max-width: 760px;
+  margin: 0 auto;
+}
+.hero h1 {
+  color: var(--white);
+  font-size: clamp(2rem, 5vw, 3rem);   /* ukuran ikut lebar layar */
+  margin-bottom: var(--sp-4);
+}
+.hero h1 span { color: var(--green-500); }
+.hero p {
+  color: var(--gray-400);
+  font-size: var(--fs-lg);
+  margin-bottom: var(--sp-6);
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sp-3);
+}
+.hero-actions .btn { padding: 0.875rem 1.75rem; font-size: var(--fs-md); }
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--sp-4);
+  max-width: 1000px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 var(--sp-5) var(--sp-8);
+}
+.feature {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--navy-600);
+  border-radius: var(--radius-md);
+  padding: var(--sp-5);
+}
+.feature h3 {
+  color: var(--white);
+  font-size: var(--fs-md);
+  margin-bottom: var(--sp-1);
+}
+.feature p {
+  color: var(--gray-400);
+  font-size: var(--fs-sm);
+}
+.feature-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--green-500);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--sp-3);
+}
+
+/* ---------- Login & Register (Tahap 3) ---------- */
+.auth-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.auth-aside {                       /* panel kiri navy */
+  background: linear-gradient(160deg, var(--navy-900), var(--navy-700));
+  color: var(--white);
+  padding: var(--sp-8);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.auth-aside h2 {
+  color: var(--white);
+  font-size: var(--fs-2xl);
+  margin-bottom: var(--sp-3);
+}
+.auth-aside p { color: var(--gray-400); }
+
+.auth-main {                        /* panel kanan putih berisi form */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sp-6) var(--sp-5);
+  background: var(--white);
+}
+.auth-card {
+  width: 100%;
+  max-width: 400px;
+}
+.auth-card h1 {
+  font-size: var(--fs-xl);
+  margin-bottom: var(--sp-1);
+}
+.auth-card .subtitle {
+  color: var(--color-muted);
+  font-size: var(--fs-sm);
+  margin-bottom: var(--sp-5);
+}
+.auth-mobile-brand {                /* logo di atas form, hanya di HP */
+  display: none;
+  color: var(--navy-800);
+  margin-bottom: var(--sp-6);
+}
+.auth-aside .text-sm { color: var(--gray-500); }
+.auth-switch {
+  margin-top: var(--sp-5);
+  text-align: center;
+  font-size: var(--fs-sm);
+  color: var(--color-muted);
+}
+
+/* ---------- Responsif ---------- */
+@media (max-width: 768px) {
+  .landing-nav { padding: var(--sp-4); }
+  .auth-page { grid-template-columns: 1fr; }
+  .auth-aside { display: none; }    /* di HP cukup tampilkan form */
+  .auth-mobile-brand { display: flex; }
+}

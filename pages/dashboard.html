@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id" class="auth-pending">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard – FinTrack</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/img/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+  <link rel="stylesheet" href="../assets/css/layout.css" />
+  <link rel="stylesheet" href="../assets/css/pages.css" />
+</head>
+<body data-page="dashboard" data-title="Dashboard">
+  <div class="app">
+    <!-- Sidebar disisipkan otomatis oleh layout.js -->
+    <div class="main">
+      <!-- Topbar disisipkan otomatis oleh layout.js -->
+      <main class="content">
+        <div class="page-header">
+          <div>
+            <h2>Halo, <span id="user-name"></span>!</h2>
+            <p>Ringkasan keuangan Anda untuk <strong id="current-month"></strong>.</p>
+          </div>
+        </div>
+
+        <!-- 4 kartu statistik: saldo, pemasukan, pengeluaran, sisa anggaran -->
+        <section class="grid-stats" id="stats" aria-label="Ringkasan"></section>
+
+        <!-- Grafik -->
+        <section class="grid-2 mb-4">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Pemasukan vs Pengeluaran</h3>
+                <span class="text-sm text-muted">6 bulan terakhir</span>
+              </div>
+            </div>
+            <div class="chart-box"><canvas id="cashflow-chart" aria-label="Grafik pemasukan dan pengeluaran"></canvas></div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Pengeluaran per Kategori</h3>
+                <span class="text-sm text-muted">Bulan ini</span>
+              </div>
+            </div>
+            <div class="chart-box"><canvas id="expense-chart" aria-label="Grafik pengeluaran per kategori"></canvas></div>
+          </div>
+        </section>
+
+        <!-- Transaksi terbaru + anggaran -->
+        <section class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Transaksi Terbaru</h3>
+              <a href="transactions.html" class="text-sm">Lihat semua</a>
+            </div>
+            <ul class="tx-list" id="recent-list"></ul>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Anggaran Bulan Ini</h3>
+              <a href="budgets.html" class="text-sm">Kelola</a>
+            </div>
+            <div id="budget-summary"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Urutan script: library -> data -> utils -> layout -> logika halaman -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../assets/js/config/supabase-config.js"></script>
+  <script src="../assets/js/config/supabase-client.js"></script>
+  <script src="../assets/js/data/dummy-data.js"></script>
+  <script src="../assets/js/core/utils.js"></script>
+  <script src="../assets/js/core/auth-guard.js"></script>
+  <script src="../assets/js/core/layout.js"></script>
+  <script src="../assets/js/pages/dashboard.js"></script>
+</body>
+</html>

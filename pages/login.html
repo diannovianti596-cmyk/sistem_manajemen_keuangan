@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Masuk – FinTrack</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/img/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+  <link rel="stylesheet" href="../assets/css/auth.css" />
+</head>
+<body>
+  <div class="auth-page">
+    <!-- Panel kiri (disembunyikan di HP) -->
+    <aside class="auth-aside">
+      <a href="../index.html" class="brand"><img src="../assets/img/logo.svg" alt="" /> FinTrack</a>
+      <div>
+        <h2>Kendalikan keuangan Anda.</h2>
+        <p>Catat transaksi, atur anggaran bulanan, dan pantau laporan keuangan dalam satu dasbor.</p>
+      </div>
+      <p class="text-sm">© 2026 FinTrack</p>
+    </aside>
+
+    <!-- Panel kanan: form -->
+    <main class="auth-main">
+      <div class="auth-card">
+        <a href="../index.html" class="brand auth-mobile-brand"><img src="../assets/img/logo.svg" alt="" /> FinTrack</a>
+        <h1>Masuk ke akun</h1>
+        <p class="subtitle">Selamat datang kembali! Silakan masuk untuk melanjutkan.</p>
+
+        <div class="alert hidden" id="form-alert" role="alert"></div>
+
+        <form id="login-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="email">Email</label>
+            <input class="form-control" id="email" name="email" type="email" autocomplete="email" placeholder="nama@email.com" />
+          </div>
+          <div class="form-group">
+            <div class="flex justify-between items-center">
+              <label class="form-label" for="password">Password</label>
+              <a href="#" class="text-sm" id="forgot-link">Lupa password?</a>
+            </div>
+            <input class="form-control" id="password" name="password" type="password" autocomplete="current-password" placeholder="••••••••" />
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Masuk</button>
+        </form>
+
+        <p class="auth-switch">Belum punya akun? <a href="register.html">Daftar sekarang</a></p>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../assets/js/config/supabase-config.js"></script>
+  <script src="../assets/js/config/supabase-client.js"></script>
+  <script src="../assets/js/core/utils.js"></script>
+  <script src="../assets/js/pages/login.js"></script>
+</body>
+</html>

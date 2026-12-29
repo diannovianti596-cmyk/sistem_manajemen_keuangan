@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id" class="auth-pending">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anggaran – FinTrack</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/img/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+  <link rel="stylesheet" href="../assets/css/layout.css" />
+  <link rel="stylesheet" href="../assets/css/pages.css" />
+</head>
+<body data-page="budgets" data-title="Anggaran">
+  <div class="app">
+    <div class="main">
+      <main class="content">
+        <div class="page-header">
+          <div>
+            <h2>Anggaran Bulanan</h2>
+            <p>Tentukan batas pengeluaran tiap kategori dan pantau sisanya.</p>
+          </div>
+          <div class="page-actions">
+            <label for="budget-month" class="sr-only">Bulan</label>
+            <input type="month" id="budget-month" class="form-control" />
+            <button class="btn btn-primary" id="add-budget-btn"><span data-icon="plus" data-size="16"></span> Atur Anggaran</button>
+          </div>
+        </div>
+
+        <section class="grid-stats" id="budget-stats" aria-label="Ringkasan anggaran"></section>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title" id="budget-title">Anggaran</h3>
+            <span class="text-sm text-muted">Hijau &lt; 80% · Kuning 80–99% · Merah ≥ 100%</span>
+          </div>
+          <div id="budget-list"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal tambah / edit anggaran -->
+  <div class="modal-backdrop hidden" id="budget-modal" role="dialog" aria-modal="true" aria-labelledby="budget-modal-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="card-title" id="budget-modal-title">Atur Anggaran</h2>
+        <button type="button" class="btn btn-ghost" data-close-modal aria-label="Tutup"><span data-icon="x"></span></button>
+      </div>
+      <form id="budget-form" novalidate>
+        <input type="hidden" name="budgetId" />
+        <div class="form-group">
+          <label class="form-label" for="budget-category">Kategori Pengeluaran</label>
+          <select class="form-control" id="budget-category" name="category"></select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="budget-amount">Batas Anggaran (Rp)</label>
+          <input class="form-control" id="budget-amount" name="amount" type="number" min="1" step="1" inputmode="numeric" placeholder="0" />
+          <span class="form-hint" id="budget-month-hint"></span>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-modal>Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../assets/js/config/supabase-config.js"></script>
+  <script src="../assets/js/config/supabase-client.js"></script>
+  <script src="../assets/js/data/dummy-data.js"></script>
+  <script src="../assets/js/core/utils.js"></script>
+  <script src="../assets/js/core/auth-guard.js"></script>
+  <script src="../assets/js/core/layout.js"></script>
+  <script src="../assets/js/pages/budgets.js"></script>
+</body>
+</html>

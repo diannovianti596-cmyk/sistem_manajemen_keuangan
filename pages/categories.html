@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id" class="auth-pending">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kategori – FinTrack</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/img/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+  <link rel="stylesheet" href="../assets/css/layout.css" />
+  <link rel="stylesheet" href="../assets/css/pages.css" />
+</head>
+<body data-page="categories" data-title="Kategori">
+  <div class="app">
+    <div class="main">
+      <main class="content">
+        <div class="page-header">
+          <div>
+            <h2>Kategori</h2>
+            <p>Kelompokkan transaksi agar laporan lebih mudah dibaca.</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-primary" id="add-cat-btn"><span data-icon="plus" data-size="16"></span> Tambah Kategori</button>
+          </div>
+        </div>
+
+        <section class="grid-2-equal">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Kategori Pemasukan</h3>
+              <span class="badge badge-income" id="count-income"></span>
+            </div>
+            <ul class="cat-list" id="list-income"></ul>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Kategori Pengeluaran</h3>
+              <span class="badge badge-expense" id="count-expense"></span>
+            </div>
+            <ul class="cat-list" id="list-expense"></ul>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal tambah / edit kategori -->
+  <div class="modal-backdrop hidden" id="cat-modal" role="dialog" aria-modal="true" aria-labelledby="cat-modal-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="card-title" id="cat-modal-title">Tambah Kategori</h2>
+        <button type="button" class="btn btn-ghost" data-close-modal aria-label="Tutup"><span data-icon="x"></span></button>
+      </div>
+      <form id="cat-form" novalidate>
+        <input type="hidden" name="catId" />
+        <div class="segmented" role="radiogroup" aria-label="Jenis kategori">
+          <label><input type="radio" name="type" value="income" /><span>Pemasukan</span></label>
+          <label><input type="radio" name="type" value="expense" /><span>Pengeluaran</span></label>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="cat-name">Nama Kategori</label>
+          <input class="form-control" id="cat-name" name="name" type="text" maxlength="40" placeholder="Contoh: Pendidikan" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="cat-color">Warna</label>
+          <input class="form-control" id="cat-color" name="color" type="color" value="#10b981" />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-modal>Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../assets/js/config/supabase-config.js"></script>
+  <script src="../assets/js/config/supabase-client.js"></script>
+  <script src="../assets/js/data/dummy-data.js"></script>
+  <script src="../assets/js/core/utils.js"></script>
+  <script src="../assets/js/core/auth-guard.js"></script>
+  <script src="../assets/js/core/layout.js"></script>
+  <script src="../assets/js/pages/categories.js"></script>
+</body>
+</html>

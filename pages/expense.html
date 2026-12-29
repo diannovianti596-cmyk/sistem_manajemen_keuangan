@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id" class="auth-pending">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pengeluaran – FinTrack</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/img/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+  <link rel="stylesheet" href="../assets/css/layout.css" />
+  <link rel="stylesheet" href="../assets/css/pages.css" />
+</head>
+<!-- data-tx-type menentukan isi halaman di transactions.js -->
+<body data-page="expense" data-title="Pengeluaran" data-tx-type="expense">
+  <div class="app">
+    <div class="main">
+      <main class="content">
+        <div class="page-header">
+          <div>
+            <h2>Pengeluaran</h2>
+            <p>Catat semua uang yang keluar agar pengeluaran terkendali.</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-primary" id="add-btn"><span data-icon="plus" data-size="16"></span> Tambah Pengeluaran</button>
+          </div>
+        </div>
+
+        <!-- Kartu ringkasan (diisi transactions.js) -->
+        <section class="grid-stats" id="summary" aria-label="Ringkasan"></section>
+
+        <div class="card">
+          <!-- Filter & pencarian -->
+          <div class="filter-bar">
+            <div class="search-box">
+              <span data-icon="search"></span>
+              <label for="f-search" class="sr-only">Cari</label>
+              <input type="search" id="f-search" class="form-control" placeholder="Cari catatan atau kategori..." />
+            </div>
+            <label for="f-category" class="sr-only">Kategori</label>
+            <select id="f-category" class="form-control"></select>
+            <label for="f-month" class="sr-only">Bulan</label>
+            <input type="month" id="f-month" class="form-control" />
+          </div>
+
+          <!-- Tabel transaksi -->
+          <div class="table-wrapper">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Tanggal</th>
+                  <th>Catatan</th>
+                  <th>Kategori</th>
+                  <th class="text-right">Jumlah</th>
+                  <th class="text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tx-body"></tbody>
+            </table>
+          </div>
+          <div class="pagination" id="pagination"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../assets/js/config/supabase-config.js"></script>
+  <script src="../assets/js/config/supabase-client.js"></script>
+  <script src="../assets/js/data/dummy-data.js"></script>
+  <script src="../assets/js/core/utils.js"></script>
+  <script src="../assets/js/core/auth-guard.js"></script>
+  <script src="../assets/js/core/layout.js"></script>
+  <script src="../assets/js/pages/transactions.js"></script>
+</body>
+</html>

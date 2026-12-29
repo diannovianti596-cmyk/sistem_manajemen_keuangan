@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinTrack – Personal Finance Tracker</title>
+  <meta name="description" content="Kelola pemasukan, pengeluaran, dan anggaran pribadi dengan mudah." />
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg" />
+
+  <!-- Font Inter dari Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Urutan CSS penting: base dulu, lalu komponen, lalu khusus halaman -->
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/auth.css" />
+</head>
+<body>
+  <div class="landing">
+    <!-- Navigasi atas -->
+    <nav class="landing-nav">
+      <a href="index.html" class="brand">
+        <img src="assets/img/logo.svg" alt="" />
+        FinTrack
+      </a>
+      <a href="pages/login.html" class="btn btn-outline btn-sm">Masuk</a>
+    </nav>
+
+    <!-- Hero: judul utama + tombol aksi -->
+    <section class="hero">
+      <h1>Kelola keuangan pribadi <span>lebih teratur</span></h1>
+      <p>Catat pemasukan dan pengeluaran, atur anggaran bulanan, dan pantau laporan keuangan Anda dalam satu tempat.</p>
+      <div class="hero-actions">
+        <a href="pages/register.html" class="btn btn-primary">Mulai Gratis</a>
+        <a href="pages/login.html" class="btn btn-outline">Saya sudah punya akun</a>
+      </div>
+    </section>
+
+    <!-- Ringkasan fitur -->
+    <section class="features">
+      <div class="feature">
+        <div class="feature-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <h3>Catat Transaksi</h3>
+        <p>Pemasukan dan pengeluaran tercatat rapi per kategori.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+        </div>
+        <h3>Anggaran Bulanan</h3>
+        <p>Batasi pengeluaran tiap kategori dan pantau sisanya.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>
+        </div>
+        <h3>Grafik &amp; Laporan</h3>
+        <p>Lihat tren keuangan dan ekspor ke PDF atau Excel.</p>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

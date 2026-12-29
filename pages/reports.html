@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id" class="auth-pending">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laporan – FinTrack</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/img/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+  <link rel="stylesheet" href="../assets/css/layout.css" />
+  <link rel="stylesheet" href="../assets/css/pages.css" />
+</head>
+<body data-page="reports" data-title="Laporan">
+  <div class="app">
+    <div class="main">
+      <main class="content">
+        <div class="page-header">
+          <div>
+            <h2>Laporan Keuangan</h2>
+            <p>Analisis tren pemasukan dan pengeluaran Anda.</p>
+          </div>
+          <div class="page-actions">
+            <label for="period" class="sr-only">Periode</label>
+            <select id="period" class="form-control">
+              <option value="3">3 bulan terakhir</option>
+              <option value="6" selected>6 bulan terakhir</option>
+              <option value="12">12 bulan terakhir</option>
+            </select>
+            <button class="btn btn-outline" data-export="PDF"><span data-icon="download" data-size="16"></span> PDF</button>
+            <button class="btn btn-secondary" data-export="Excel"><span data-icon="download" data-size="16"></span> Excel</button>
+          </div>
+        </div>
+
+        <section class="grid-stats" id="report-stats" aria-label="Ringkasan laporan"></section>
+
+        <div class="card mb-4">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Tren Bulanan</h3>
+              <span class="text-sm text-muted" id="period-label"></span>
+            </div>
+          </div>
+          <div class="chart-box"><canvas id="trend-chart" aria-label="Grafik tren bulanan"></canvas></div>
+        </div>
+
+        <section class="grid-2-equal mb-4">
+          <div class="card">
+            <div class="card-header"><h3 class="card-title">Komposisi Pengeluaran</h3></div>
+            <div class="chart-box"><canvas id="category-chart" aria-label="Grafik pengeluaran per kategori"></canvas></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3 class="card-title">Pengeluaran per Kategori</h3></div>
+            <div class="table-wrapper">
+              <table class="table">
+                <thead><tr><th>Kategori</th><th class="text-right">Total</th><th class="text-right">Porsi</th></tr></thead>
+                <tbody id="category-table"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <div class="card">
+          <div class="card-header"><h3 class="card-title">Rekap per Bulan</h3></div>
+          <div class="table-wrapper">
+            <table class="table">
+              <thead>
+                <tr><th>Bulan</th><th class="text-right">Pemasukan</th><th class="text-right">Pengeluaran</th><th class="text-right">Selisih</th></tr>
+              </thead>
+              <tbody id="monthly-table"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../assets/js/config/supabase-config.js"></script>
+  <script src="../assets/js/config/supabase-client.js"></script>
+  <script src="../assets/js/data/dummy-data.js"></script>
+  <script src="../assets/js/core/utils.js"></script>
+  <script src="../assets/js/core/auth-guard.js"></script>
+  <script src="../assets/js/core/layout.js"></script>
+  <script src="../assets/js/pages/reports.js"></script>
+</body>
+</html>
