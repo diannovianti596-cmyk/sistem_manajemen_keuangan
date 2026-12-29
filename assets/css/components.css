@@ -135,6 +135,30 @@
   color: var(--color-muted);
   cursor: not-allowed;
 }
+/* Input password + tombol mata (dibuat oleh initPasswordToggles di utils.js) */
+.password-field { position: relative; }
+.password-field .form-control { padding-right: 44px; }
+.password-field input::-ms-reveal { display: none; } /* sembunyikan ikon mata bawaan Edge agar tidak dobel */
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--gray-500);
+  cursor: pointer;
+}
+.password-toggle:hover {
+  background: var(--gray-100);
+  color: var(--navy-800);
+}
 .form-error {
   font-size: var(--fs-xs);
   color: var(--red-600);

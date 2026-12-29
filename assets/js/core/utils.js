@@ -27,6 +27,8 @@ const ICONS = {
   alert: '<path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>',
   hash: '<path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/>',
   percent: '<path d="M19 5 5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/>',
+  eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  eyeOff: '<path d="M10.7 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-2.2 3.2M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2M2 2l20 20"/>',
 };
 
 function icon(name, size = 18) {
@@ -168,6 +170,40 @@ function showFormAlert(message, type = 'error') {
   box.className = `alert alert-${type}`;
   box.textContent = message;
 }
+
+// Tombol mata di setiap input password: klik untuk tampilkan / sembunyikan.
+// Dipasang otomatis ke semua <input type="password"> di halaman.
+function initPasswordToggles(root = document) {
+  root.querySelectorAll('input[type="password"]').forEach((input) => {
+    if (input.dataset.toggle) return; // sudah dipasang
+    input.dataset.toggle = 'on';
+
+    const wrap = document.createElement('div');
+    wrap.className = 'password-field';
+    input.parentNode.insertBefore(wrap, input);
+    wrap.appendChild(input);
+
+    const button = document.createElement('button');
+    button.type = 'button'; // bukan submit, agar form tidak terkirim
+    button.className = 'password-toggle';
+    wrap.appendChild(button);
+
+    const setVisible = (visible) => {
+      input.type = visible ? 'text' : 'password';
+      button.innerHTML = icon(visible ? 'eyeOff' : 'eye');
+      button.setAttribute('aria-label', visible ? 'Sembunyikan password' : 'Tampilkan password');
+      button.setAttribute('aria-pressed', visible);
+    };
+    setVisible(false);
+
+    button.addEventListener('click', () => {
+      setVisible(input.type === 'password');
+      input.focus();
+    });
+    input.form?.addEventListener('reset', () => setVisible(false)); // form dikosongkan -> sembunyikan lagi
+  });
+}
+initPasswordToggles();
 
 // Halaman login/register: jika browser masih login, tampilkan akun aktif + pilihan ganti akun
 // (1 browser = 1 akun login. Untuk 2 akun sekaligus, pakai jendela Incognito.)
