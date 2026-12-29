@@ -11,7 +11,7 @@ let categoryChart = null;
 function renderReport() {
   const keys = lastMonthKeys(Number(periodSelect.value));
   // 'YYYY-MM' bisa dibandingkan sebagai teks karena urutannya sama dengan waktu
-  const list = DUMMY.transactions.filter((t) => t.date.slice(0, 7) >= keys[0]);
+  const list = STORE.transactions.filter((t) => t.date.slice(0, 7) >= keys[0]);
   const income = sumAmount(list, 'income');
   const expense = sumAmount(list, 'expense');
   const net = income - expense;

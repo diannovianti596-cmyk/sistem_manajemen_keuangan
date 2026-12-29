@@ -62,8 +62,8 @@ function openBudgetModal(budget = null) {
   clearFormErrors(budgetForm);
 
   // Satu kategori hanya boleh punya satu anggaran per bulan
-  const taken = DUMMY.budgets.filter((b) => b.month === key && b.id !== budget?.id).map((b) => b.categoryId);
-  const options = DUMMY.categories
+  const taken = STORE.budgets.filter((b) => b.month === key && b.id !== budget?.id).map((b) => b.categoryId);
+  const options = STORE.categories
     .filter((c) => c.type === 'expense' && !taken.includes(c.id))
     .map((c) => `<option value="${c.id}"${c.id === budget?.categoryId ? ' selected' : ''}>${escapeHtml(c.name)}</option>`)
     .join('');
@@ -76,7 +76,7 @@ function openBudgetModal(budget = null) {
   openModal(budgetModal);
 }
 
-budgetForm.addEventListener('submit', (e) => {
+budgetForm.addEventListener('submit', async (e) => {
   e.preventDefault();
   const f = budgetForm.elements;
   const data = { categoryId: f.category.value, amount: Number(f.amount.value), month: selectedMonth() };
@@ -86,26 +86,34 @@ budgetForm.addEventListener('submit', (e) => {
   ].every(Boolean);
   if (!valid) return;
 
-  if (f.budgetId.value) {
-    Object.assign(DUMMY.budgets.find((b) => b.id === f.budgetId.value), data);
-    showToast('Anggaran diperbarui.', 'success');
-  } else {
-    DUMMY.budgets.push({ id: newId('b'), ...data });
-    showToast('Anggaran ditambahkan.', 'success');
+  const id = f.budgetId.value;
+  const button = budgetForm.querySelector('button[type="submit"]');
+  setLoading(button, true, 'Menyimpan...');
+  try {
+    await saveBudget(data, id);
+    closeModal(budgetModal);
+    showToast(id ? 'Anggaran diperbarui.' : 'Anggaran ditambahkan.', 'success');
+  } catch (err) {
+    showToast(err.code === '23505' ? 'Kategori ini sudah punya anggaran di bulan tersebut.' : dbErrorMessage(err), 'error');
+  } finally {
+    setLoading(button, false);
   }
-  closeModal(budgetModal);
-  notifyDataChanged();
 });
 
-document.getElementById('budget-list').addEventListener('click', (e) => {
+document.getElementById('budget-list').addEventListener('click', async (e) => {
   const btn = e.target.closest('[data-action]');
   if (!btn) return;
-  const budget = DUMMY.budgets.find((b) => b.id === btn.dataset.id);
+  const budget = STORE.budgets.find((b) => b.id === btn.dataset.id);
   if (btn.dataset.action === 'edit') openBudgetModal(budget);
   if (btn.dataset.action === 'delete' && confirm(`Hapus anggaran ${getCategory(budget.categoryId).name}?`)) {
-    DUMMY.budgets.splice(DUMMY.budgets.indexOf(budget), 1);
-    showToast('Anggaran dihapus.', 'success');
-    notifyDataChanged();
+    btn.disabled = true;
+    try {
+      await deleteBudget(budget.id);
+      showToast('Anggaran dihapus.', 'success');
+    } catch (err) {
+      btn.disabled = false;
+      showToast(dbErrorMessage(err), 'error');
+    }
   }
 });
 

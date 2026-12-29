@@ -33,10 +33,12 @@ const currentUser = { id: '', name: '', email: '', joinedAt: '' };
   }
   document.documentElement.classList.remove('auth-pending');
   renderUserInfo();
-  notifyDataChanged();
 
-  // Nama terbaru dari tabel profiles (bisa diubah di halaman Profil)
-  const { data: profile } = await db.from('profiles').select('full_name').eq('id', user.id).maybeSingle();
+  // Ambil data keuangan (store.js) + nama terbaru dari tabel profiles, bersamaan
+  const [, { data: profile }] = await Promise.all([
+    loadStore().catch((err) => showToast(`Gagal memuat data: ${dbErrorMessage(err)}`, 'error')),
+    db.from('profiles').select('full_name').eq('id', user.id).maybeSingle(),
+  ]);
   if (profile?.full_name && profile.full_name !== currentUser.name) {
     currentUser.name = profile.full_name;
     renderUserInfo();

@@ -61,7 +61,7 @@ function renderStats(all, thisMonth, budgets) {
 function renderCharts(thisMonth) {
   // Grafik batang: 6 bulan terakhir
   const keys = lastMonthKeys(6);
-  const perMonth = keys.map((k) => DUMMY.transactions.filter((t) => t.date.startsWith(k)));
+  const perMonth = keys.map((k) => STORE.transactions.filter((t) => t.date.startsWith(k)));
 
   cashflowChart?.destroy(); // hapus grafik lama sebelum menggambar ulang
   cashflowChart = new Chart(document.getElementById('cashflow-chart'), {
@@ -116,7 +116,7 @@ function renderBudgetSummary(budgets) {
 
 function renderDashboard() {
   const monthKey = toMonthKey(new Date());
-  const all = DUMMY.transactions;
+  const all = STORE.transactions;
   const thisMonth = all.filter((t) => t.date.startsWith(monthKey));
   const budgets = getBudgetUsage(monthKey);
 

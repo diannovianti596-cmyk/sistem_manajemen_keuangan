@@ -16,12 +16,15 @@ pages/              login, register, dashboard, income, expense, transactions,
 assets/css/         base.css, components.css, layout.css, auth.css, pages.css
 assets/js/config/   Konfigurasi + koneksi Supabase
 assets/js/core/     Kode bersama semua halaman (layout, utils)
-assets/js/data/     dummy-data.js — data palsu sementara (dihapus setelah Supabase)
+assets/js/core/     store.js — ambil/simpan data keuangan ke Supabase
 assets/js/pages/    Logika per halaman (nama sama dengan file HTML)
 assets/img/         Logo dan gambar
 assets/icons/       Ikon SVG
 database/           File SQL untuk Supabase
 ```
+
+## Website
+https://fintrack-bice-zeta.vercel.app
 
 ## Menjalankan di Komputer
 1. Buka folder ini di VS Code.
@@ -32,14 +35,14 @@ database/           File SQL untuk Supabase
 - [x] Desain UI/UX semua halaman dengan data dummy
 - [x] Tahap 2 — Database Supabase
 - [x] Tahap 3 — Login & register (Supabase Auth)
-- [ ] Tahap 4 — GitHub + Vercel
-- [ ] Tahap 5 — Layout aplikasi + dashboard
-- [ ] Tahap 6 — Kategori
-- [ ] Tahap 7 — Transaksi
-- [ ] Tahap 8 — Riwayat transaksi
-- [ ] Tahap 9 — Isi dashboard
-- [ ] Tahap 10 — Anggaran bulanan
-- [ ] Tahap 11 — Grafik & laporan
+- [x] Tahap 4 — GitHub + Vercel
+- [x] Tahap 5 — Layout aplikasi + dashboard
+- [x] Tahap 6 — Kategori
+- [x] Tahap 7 — Transaksi
+- [x] Tahap 8 — Riwayat transaksi
+- [x] Tahap 9 — Isi dashboard
+- [x] Tahap 10 — Anggaran bulanan
+- [x] Tahap 11 — Grafik & laporan
 - [ ] Tahap 12 — Ekspor PDF & Excel
-- [ ] Tahap 13 — Profil
+- [x] Tahap 13 — Profil
 - [ ] Tahap 14 — Testing & polishing

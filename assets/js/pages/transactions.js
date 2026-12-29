@@ -25,7 +25,7 @@ const els = {
 function getFiltered() {
   const q = els.search.value.trim().toLowerCase();
   const type = PAGE_TYPE || (els.type ? els.type.value : '');
-  return DUMMY.transactions.filter((t) =>
+  return STORE.transactions.filter((t) =>
     (!type || t.type === type) &&
     (!els.category.value || t.categoryId === els.category.value) &&
     (!els.month.value || t.date.startsWith(els.month.value)) &&
@@ -106,15 +106,20 @@ document.querySelector('.filter-bar').addEventListener('input', (e) => {
 });
 
 // Tombol edit / hapus di tabel
-els.body.addEventListener('click', (e) => {
+els.body.addEventListener('click', async (e) => {
   const btn = e.target.closest('[data-action]');
   if (!btn) return;
-  const tx = DUMMY.transactions.find((t) => t.id === btn.dataset.id);
+  const tx = STORE.transactions.find((t) => t.id === btn.dataset.id);
   if (btn.dataset.action === 'edit') openTransactionModal(tx);
   if (btn.dataset.action === 'delete' && confirm(`Hapus transaksi "${tx.note}"?`)) {
-    DUMMY.transactions.splice(DUMMY.transactions.indexOf(tx), 1);
-    showToast('Transaksi dihapus.', 'success');
-    notifyDataChanged();
+    btn.disabled = true;
+    try {
+      await deleteTransaction(tx.id);
+      showToast('Transaksi dihapus.', 'success');
+    } catch (err) {
+      btn.disabled = false;
+      showToast(dbErrorMessage(err), 'error');
+    }
   }
 });
 

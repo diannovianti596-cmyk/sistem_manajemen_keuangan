@@ -7,7 +7,7 @@ const catModal = document.getElementById('cat-modal');
 const catForm = document.getElementById('cat-form');
 
 function catItemHtml(c) {
-  const used = DUMMY.transactions.filter((t) => t.categoryId === c.id).length;
+  const used = STORE.transactions.filter((t) => t.categoryId === c.id).length;
   return `
     <li class="cat-item">
       <span class="cat-swatch" style="background:${c.color}1f;color:${c.color}">${icon('tag')}</span>
@@ -24,7 +24,7 @@ function catItemHtml(c) {
 
 function renderCategories() {
   ['income', 'expense'].forEach((type) => {
-    const list = DUMMY.categories.filter((c) => c.type === type);
+    const list = STORE.categories.filter((c) => c.type === type);
     document.getElementById(`count-${type}`).textContent = `${list.length} kategori`;
     document.getElementById(`list-${type}`).innerHTML =
       list.map(catItemHtml).join('') || '<li class="empty-state">Belum ada kategori.</li>';
@@ -44,54 +44,64 @@ function openCategoryModal(cat = null) {
   openModal(catModal);
 }
 
-catForm.addEventListener('submit', (e) => {
+catForm.addEventListener('submit', async (e) => {
   e.preventDefault();
   const f = catForm.elements;
   const data = { name: f.name.value.trim(), type: f.type.value, color: f.color.value };
 
   // Nama wajib diisi dan tidak boleh kembar dalam tipe yang sama
-  const duplicate = DUMMY.categories.some((c) =>
+  const duplicate = STORE.categories.some((c) =>
     c.id !== f.catId.value && c.type === data.type && c.name.toLowerCase() === data.name.toLowerCase());
   const error = !data.name ? 'Nama kategori wajib diisi.' : duplicate ? 'Nama kategori sudah dipakai.' : '';
   if (!setFieldError(f.name, error)) return;
 
-  if (f.catId.value) {
-    const cat = DUMMY.categories.find((c) => c.id === f.catId.value);
-    const used = DUMMY.transactions.some((t) => t.categoryId === cat.id);
-    // Tipe tidak boleh diubah jika sudah dipakai transaksi (data jadi tidak konsisten)
+  const id = f.catId.value;
+  if (id) {
+    const cat = STORE.categories.find((c) => c.id === id);
+    const used = STORE.transactions.some((t) => t.categoryId === id) || STORE.budgets.some((b) => b.categoryId === id);
+    // Tipe tidak boleh diubah jika sudah dipakai transaksi/anggaran (database juga menolak)
     if (used && cat.type !== data.type) {
-      showToast('Tipe kategori yang sudah dipakai transaksi tidak bisa diubah.', 'error');
+      showToast('Tipe kategori yang sudah dipakai transaksi atau anggaran tidak bisa diubah.', 'error');
       return;
     }
-    Object.assign(cat, data);
-    showToast('Kategori diperbarui.', 'success');
-  } else {
-    DUMMY.categories.push({ id: newId('c'), ...data });
-    showToast('Kategori ditambahkan.', 'success');
   }
-  closeModal(catModal);
-  notifyDataChanged();
+
+  const button = catForm.querySelector('button[type="submit"]');
+  setLoading(button, true, 'Menyimpan...');
+  try {
+    await saveCategory(data, id);
+    closeModal(catModal);
+    showToast(id ? 'Kategori diperbarui.' : 'Kategori ditambahkan.', 'success');
+  } catch (err) {
+    showToast(err.code === '23505' ? 'Nama kategori sudah dipakai.' : dbErrorMessage(err), 'error');
+  } finally {
+    setLoading(button, false);
+  }
 });
 
-document.querySelector('.content').addEventListener('click', (e) => {
+document.querySelector('.content').addEventListener('click', async (e) => {
   const btn = e.target.closest('[data-action]');
   if (!btn) return;
-  const cat = DUMMY.categories.find((c) => c.id === btn.dataset.id);
+  const cat = STORE.categories.find((c) => c.id === btn.dataset.id);
 
   if (btn.dataset.action === 'edit') openCategoryModal(cat);
 
   if (btn.dataset.action === 'delete') {
-    // Sama seperti aturan database nanti: kategori yang dipakai tidak boleh dihapus
-    const used = DUMMY.transactions.filter((t) => t.categoryId === cat.id).length;
+    // Sama seperti aturan database: kategori yang dipakai transaksi tidak boleh dihapus
+    const used = STORE.transactions.filter((t) => t.categoryId === cat.id).length;
     if (used) {
       showToast(`Tidak bisa dihapus: dipakai ${used} transaksi.`, 'error');
       return;
     }
-    if (!confirm(`Hapus kategori "${cat.name}"?`)) return;
-    DUMMY.categories.splice(DUMMY.categories.indexOf(cat), 1);
-    DUMMY.budgets = DUMMY.budgets.filter((b) => b.categoryId !== cat.id);
-    showToast('Kategori dihapus.', 'success');
-    notifyDataChanged();
+    if (!confirm(`Hapus kategori "${cat.name}"? Anggaran kategori ini juga ikut terhapus.`)) return;
+    btn.disabled = true;
+    try {
+      await deleteCategory(cat.id);
+      showToast('Kategori dihapus.', 'success');
+    } catch (err) {
+      btn.disabled = false;
+      showToast(dbErrorMessage(err), 'error');
+    }
   }
 });
 

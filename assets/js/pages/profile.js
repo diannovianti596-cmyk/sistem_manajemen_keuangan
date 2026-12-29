@@ -1,7 +1,7 @@
 /* =========================================================
    profile.js — Halaman profil: tampil data akun asli,
    ubah nama (tabel profiles), ganti password (Supabase Auth).
-   Statistik transaksi/kategori masih dari data dummy (Tahap 6).
+   Statistik transaksi/kategori dari data asli (store.js).
    ========================================================= */
 
 const profileForm = document.getElementById('profile-form');
@@ -12,8 +12,8 @@ function renderProfile() {
   document.getElementById('profile-name').textContent = currentUser.name;
   document.getElementById('profile-email').textContent = currentUser.email;
   document.getElementById('profile-joined').textContent = currentUser.joinedAt ? `Bergabung ${formatDate(currentUser.joinedAt)}` : '';
-  document.getElementById('stat-tx').textContent = DUMMY.transactions.length;
-  document.getElementById('stat-cat').textContent = DUMMY.categories.length;
+  document.getElementById('stat-tx').textContent = STORE.transactions.length;
+  document.getElementById('stat-cat').textContent = STORE.categories.length;
   // Jangan timpa nama yang sedang diketik user
   if (document.activeElement !== profileForm.elements.name) profileForm.elements.name.value = currentUser.name;
   profileForm.elements.email.value = currentUser.email;

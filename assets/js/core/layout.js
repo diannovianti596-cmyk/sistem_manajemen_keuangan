@@ -8,7 +8,7 @@
        <div class="app">
          <div class="main"> <main class="content">...</main> </div>
        </div>
-   Butuh: supabase-client.js, dummy-data.js, utils.js,
+   Butuh: supabase-client.js, utils.js, store.js,
    auth-guard.js (dimuat sebelum file ini).
    ========================================================= */
 
@@ -55,14 +55,8 @@ function renderSidebar(activePage) {
 }
 
 // Nama, email, inisial diisi oleh renderUserInfo() setelah auth-guard.js memuat data user
+// Notifikasi diisi renderNotifications() setelah data dimuat
 function renderTopbar(title) {
-  const unread = DUMMY.notifications.filter((n) => n.unread).length;
-  const notifItems = DUMMY.notifications.map((n) => `
-    <li class="notif-item${n.unread ? ' unread' : ''}">
-      <p>${escapeHtml(n.text)}</p>
-      <span class="text-muted text-sm">${n.time}</span>
-    </li>`).join('');
-
   return `
     <header class="topbar">
       <div class="topbar-left">
@@ -81,11 +75,11 @@ function renderTopbar(title) {
         <div class="dropdown">
           <button class="icon-btn" data-dropdown="notif-menu" aria-label="Notifikasi" aria-expanded="false">
             ${icon('bell')}
-            ${unread ? `<span class="dot-badge">${unread}</span>` : ''}
+            <span class="dot-badge hidden" id="notif-badge"></span>
           </button>
           <div class="dropdown-menu notif-menu" id="notif-menu" hidden>
             <div class="dropdown-header">Notifikasi</div>
-            <ul class="notif-list">${notifItems}</ul>
+            <ul class="notif-list" id="notif-list"></ul>
           </div>
         </div>
 
@@ -148,6 +142,23 @@ function renderTransactionModal() {
     </div>`;
 }
 
+/* ---------- Notifikasi: anggaran bulan ini yang hampir/sudah habis ---------- */
+function renderNotifications() {
+  const alerts = getBudgetUsage(toMonthKey(new Date()))
+    .filter((b) => b.percent >= 80)
+    .sort((a, b) => b.percent - a.percent);
+  const badge = document.getElementById('notif-badge');
+  badge.textContent = alerts.length;
+  badge.classList.toggle('hidden', !alerts.length);
+  document.getElementById('notif-list').innerHTML = alerts.length
+    ? alerts.map((b) => `
+        <li class="notif-item unread">
+          <p>Anggaran <strong>${escapeHtml(b.category.name)}</strong> ${b.percent >= 100 ? 'sudah melebihi batas' : 'hampir habis'}.</p>
+          <span class="text-muted text-sm">Terpakai ${b.percent}% · ${formatRupiah(b.used)} dari ${formatRupiah(b.amount)}</span>
+        </li>`).join('')
+    : '<li class="notif-item text-muted">Belum ada notifikasi.</li>';
+}
+
 /* ---------- Data user di header ---------- */
 // textContent (bukan innerHTML) = nama dari user aman, tidak dibaca sebagai HTML
 function renderUserInfo() {
@@ -166,7 +177,7 @@ async function logout(button) {
 /* ---------- Kategori di <select> ---------- */
 // type kosong = semua kategori. placeholder = teks opsi pertama.
 function fillCategoryOptions(select, type, selectedId = '', placeholder = 'Pilih kategori') {
-  const options = DUMMY.categories
+  const options = STORE.categories
     .filter((c) => !type || c.type === type)
     .map((c) => `<option value="${c.id}"${c.id === selectedId ? ' selected' : ''}>${escapeHtml(c.name)}</option>`)
     .join('');
@@ -193,7 +204,7 @@ function openTransactionModal(tx = null) {
   openModal(modal);
 }
 
-function handleTransactionSubmit(e) {
+async function handleTransactionSubmit(e) {
   e.preventDefault();
   const form = e.target;
   const f = form.elements;
@@ -214,16 +225,18 @@ function handleTransactionSubmit(e) {
 
   if (!data.note) data.note = getCategory(data.categoryId).name;
 
-  if (f.txId.value) {
-    Object.assign(DUMMY.transactions.find((t) => t.id === f.txId.value), data);
-    showToast('Transaksi berhasil diperbarui.', 'success');
-  } else {
-    DUMMY.transactions.push({ id: newId('t'), ...data });
-    showToast('Transaksi berhasil ditambahkan.', 'success');
+  const id = f.txId.value;
+  const button = form.querySelector('button[type="submit"]');
+  setLoading(button, true, 'Menyimpan...');
+  try {
+    await saveTransaction(data, id); // simpan ke Supabase (store.js)
+    closeModal(document.getElementById('tx-modal'));
+    showToast(id ? 'Transaksi berhasil diperbarui.' : 'Transaksi berhasil ditambahkan.', 'success');
+  } catch (err) {
+    showToast(dbErrorMessage(err), 'error');
+  } finally {
+    setLoading(button, false);
   }
-  DUMMY.transactions.sort((a, b) => b.date.localeCompare(a.date));
-  closeModal(document.getElementById('tx-modal'));
-  notifyDataChanged();
 }
 
 /* ---------- Jalankan saat halaman dibuka ---------- */
@@ -261,4 +274,7 @@ function handleTransactionSubmit(e) {
 
   // Semua tombol [data-logout] (sidebar & menu profil)
   document.querySelectorAll('[data-logout]').forEach((btn) => btn.addEventListener('click', () => logout(btn)));
+
+  renderNotifications();
+  document.addEventListener('data:changed', renderNotifications);
 })();
