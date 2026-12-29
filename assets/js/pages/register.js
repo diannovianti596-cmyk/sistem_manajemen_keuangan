@@ -6,10 +6,7 @@
 
 const registerForm = document.getElementById('register-form');
 
-// Sudah login? Langsung ke dashboard
-db.auth.getSession().then(({ data }) => {
-  if (data.session) window.location.replace('dashboard.html');
-});
+showExistingSession(); // sudah login? tawarkan ke dashboard atau ganti akun (utils.js)
 
 registerForm.addEventListener('submit', async (e) => {
   e.preventDefault();

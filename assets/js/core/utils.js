@@ -169,6 +169,24 @@ function showFormAlert(message, type = 'error') {
   box.textContent = message;
 }
 
+// Halaman login/register: jika browser masih login, tampilkan akun aktif + pilihan ganti akun
+// (1 browser = 1 akun login. Untuk 2 akun sekaligus, pakai jendela Incognito.)
+async function showExistingSession() {
+  const { data } = await db.auth.getSession();
+  const email = data.session?.user.email;
+  if (!email) return;
+  const box = document.getElementById('form-alert');
+  box.className = 'alert alert-success';
+  box.innerHTML = `Anda sedang masuk sebagai <strong>${escapeHtml(email)}</strong>.
+    <a href="dashboard.html">Buka dashboard</a> atau <a href="#" id="switch-account">keluar untuk ganti akun</a>.`;
+  document.getElementById('switch-account').addEventListener('click', async (e) => {
+    e.preventDefault();
+    await db.auth.signOut();
+    box.className = 'alert hidden';
+    showToast('Berhasil keluar. Silakan gunakan akun lain.', 'success');
+  });
+}
+
 // Terjemahkan error Supabase Auth ke bahasa Indonesia
 function authErrorMessage(error) {
   if (error?.name === 'AuthRetryableFetchError') return 'Tidak bisa terhubung ke server. Periksa koneksi internet Anda.';

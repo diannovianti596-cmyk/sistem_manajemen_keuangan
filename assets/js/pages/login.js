@@ -5,10 +5,7 @@
 
 const loginForm = document.getElementById('login-form');
 
-// Sudah login? Langsung ke dashboard
-db.auth.getSession().then(({ data }) => {
-  if (data.session) window.location.replace('dashboard.html');
-});
+showExistingSession(); // sudah login? tawarkan ke dashboard atau ganti akun (utils.js)
 
 loginForm.addEventListener('submit', async (e) => {
   e.preventDefault();
